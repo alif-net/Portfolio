@@ -515,40 +515,48 @@ html{scroll-padding-top:84px}
 /* Web3Forms: inline confirmation */
 .qerr.ok{color:#86efac}
 
-/* v12: hero text always fits between the nav and the bottom labels (short laptop screens) */
+/* v13: "Open to work" sits under the name in the top bar; hero keeps full-size text */
+.logo{align-items:flex-start;gap:10px;line-height:1.15}
+.logo i{margin-top:5px;flex:none}
+.logo .lw{display:flex;flex-direction:column}
+.logo .lw small{display:flex;align-items:center;gap:6px;margin-top:3px;font-size:11.5px;font-weight:500;letter-spacing:0;color:var(--mute);white-space:nowrap}
+.logo .lw small::before{content:"";width:6px;height:6px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 3px rgba(22,163,74,.16)}
+.nav.inv .logo .lw small{color:#b9b0a8}
+@media (max-width:520px){.logo .lw .tg2{display:none}}
 @media (min-width:901px){
  .hcopy{top:78px;bottom:66px;transform:none;display:flex;flex-direction:column}
  .hcopy>*{flex:none}
- .hcopy>.tagline{margin-top:auto;align-self:flex-start}
+ .hcopy>:first-child{margin-top:auto}
  .hcopy>.ctas{margin-bottom:auto}
 }
-@media (min-width:901px) and (max-height:860px){
- .tagline{margin-bottom:16px}
- .hcopy h1{font-size:clamp(38px,min(5vw,7.4vh),76px)}
- .sub{margin-top:14px;font-size:clamp(15px,2.3vh,19px);line-height:1.45}
- .targets{margin-top:14px;gap:6px}
- .targets .t1{padding:4px 11px;font-size:12.5px}
- .hstats{margin-top:16px}
- .hstats strong{font-size:clamp(26px,4.4vh,48px)}
- .hstats span{margin-top:5px}
- .ctas{margin-top:18px}
- .ctas .btn{min-height:42px}
-}
-@media (min-width:901px) and (max-height:700px){
+/* short laptop screens: only spacing tightens, text sizes stay the same */
+@media (min-width:901px) and (max-height:760px){
  .legend,.hint{display:none}
- .hcopy{bottom:18px}
- .tagline{margin-bottom:10px;padding:5px 12px 5px 9px;font-size:13px}
- .sub{margin-top:10px}
- .targets{margin-top:10px}
- .hstats{margin-top:12px}
- .hstats span{font-size:12px;line-height:1.3}
- .ctas{margin-top:14px}
+ .hcopy{bottom:20px}
+ .sub{margin-top:14px}
+ .targets{margin-top:14px}
+ .hstats{margin-top:16px}
+ .ctas{margin-top:18px}
+}
+@media (min-width:901px) and (max-height:760px){
+ .sub{max-width:48ch}
 }
 @media (min-width:901px) and (max-height:700px){
+ .hcopy{top:72px}
+ .sub{margin-top:12px}
+ .targets{margin-top:12px}
+ .hstats{margin-top:14px}
+ .ctas{margin-top:16px}
+ .ctas .btn{min-height:44px}
  #hstats .lf{display:none}
- #hstats .ls{display:block;font-size:12px;max-width:13ch;margin-top:5px;line-height:1.3}
- .hcopy h1{font-size:clamp(36px,min(4.8vw,7vh),76px)}
+ #hstats .ls{display:block;max-width:14ch}
 }
+/* keep the hero buttons on one row on laptop widths (German labels are longer) */
+@media (min-width:901px) and (max-width:1300px){.ctas .cvl{display:none}.ctas .cvs{display:inline}}
+.logo{flex:none}
+.logo .lw{white-space:nowrap}
+/* German top bar is longer: show only "Offen für neue Jobs" under the name below 1441px */
+@media (max-width:1440px){html[lang=de] .logo .lw .tg2{display:none}}
 
 </style>
 </head>
@@ -557,7 +565,7 @@ html{scroll-padding-top:84px}
 <div class="bar" id="bar"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <nav class="nav" aria-label="Main">
-  <a class="logo" href="#top"><i></i>Shajjad Alif</a>
+  <a class="logo" href="#top"><i></i><span class="lw">Shajjad Alif<small><span data-i="tg1"></span><span class="tg2" data-i="tg2"></span></small></span></a>
   <div class="pill" id="pill"><a href="#top" class="on" data-i="n_home">Home</a><a href="#roles" data-i="n_roles">Roles</a><a href="#work" data-i="n_work">Projects</a><a href="#experience" data-i="n_exp">Experience</a><a href="#about" data-i="n_about">About</a><a href="#contact" data-i="n_contact">Contact</a></div>
   <div class="nr">
     <div class="lang" role="group" data-ia="lang_label" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="de" aria-pressed="false">DE</button></div>
@@ -581,7 +589,6 @@ html{scroll-padding-top:84px}
     <div class="orbit" id="orbit" aria-hidden="true"></div>
     <ul class="sr" id="orbitList"></ul>
     <div class="hcopy" id="hcopy">
-      <p class="tagline"><i></i><span data-i="tagline"></span></p>
       <h1 id="h1"></h1>
       <p class="sub" data-i="sub"></p>
       <div class="targets" id="targets"></div>
@@ -706,11 +713,11 @@ en:{
  desc:'Shajjad Alif, based in Germany. Cloud & DevOps engineer with 4+ years in sales, customer success and operations. Open to cloud, DevOps, platform, solutions, technical account and customer success roles.',
  n_home:'Home',n_roles:'Roles',n_work:'Projects',n_exp:'Experience',n_about:'About',n_contact:'Contact',n_skills:'Skills',n_cred:'Credentials',
  talk:"Let's talk",menu:'Menu',close:'Close',cv:'CV (PDF)',cvs:'CV (PDF)',skip:'Skip to content',lang_label:'Language',
- tagline:'Open to work · Based in Germany',
+ tagline:'Open to work · Based in Germany',tg1:'Open to work',tg2:'· Based in Germany',
  h1:'Engineering depth. <em>Customer instinct.</em>',
  sub:'Cloud & DevOps engineer with 4+ years in sales, customer success and operations. I build secure, automated AWS infrastructure and help customers adopt it with confidence.',
  open_to:'Open to',
- st1:'hands-on projects on GitHub',st2:'years in sales, customer success & operations',st3:'working languages: English\u00a0C1 · German\u00a0B2',st4:'long-lived AWS keys (OIDC)',st1s:'projects on GitHub',st2s:'years sales, CS & ops',st4s:'long-lived AWS keys',st3s:'languages: EN\u00a0C1 · DE\u00a0B2',
+ st1:'hands-on projects on GitHub',st2:'years in sales, customer success & operations',st3:'working languages: English\u00a0C1 · German\u00a0B2',st4:'long-lived AWS keys (OIDC)',st1s:'projects on GitHub',st2s:'years sales, CS & ops',st4s:'long-lived AWS keys',st3s:'languages: EN\u00a0C1\u00a0·\u00a0DE\u00a0B2',
  c_contact:'Contact me',c_contact_s:'Contact me',
  lg_t:'Cloud & DevOps',lg_c:'Customer & technical leadership',
  avail:'Available for new roles',hint:'Scroll',
@@ -751,11 +758,11 @@ de:{
  desc:'Shajjad Alif, ansässig in Deutschland. Cloud- & DevOps-Engineer mit über 4 Jahren in Vertrieb, Customer Success und Operations. Offen für Rollen in Cloud, DevOps, Plattform, Solutions, Technical Account Management und Customer Success.',
  n_home:'Start',n_roles:'Rollen',n_work:'Projekte',n_exp:'Erfahrung',n_about:'Über mich',n_contact:'Kontakt',n_skills:'Kenntnisse',n_cred:'Nachweise',
  talk:'Kontakt aufnehmen',menu:'Menü',close:'Schließen',cv:'Lebenslauf (PDF)',cvs:'Lebenslauf',skip:'Zum Inhalt springen',lang_label:'Sprache',
- tagline:'Offen für neue Rollen · Ansässig in Deutschland',
+ tagline:'Offen für neue Rollen · Ansässig in Deutschland',tg1:'Offen für neue Jobs',tg2:'· in Deutschland',
  h1:'Technische Tiefe. <em>Kundengespür.</em>',
  sub:'Cloud- & DevOps-Engineer mit über 4 Jahren in Vertrieb, Customer Success und Operations. Ich baue sichere, automatisierte AWS-Infrastruktur und begleite Kunden dabei, sie erfolgreich einzusetzen.',
  open_to:'Offen für',
- st1:'Praxisprojekte auf GitHub',st2:'Jahre in Vertrieb, Customer Success & Operations',st3:'Arbeitssprachen: Englisch\u00a0C1 · Deutsch\u00a0B2',st4:'dauerhafte AWS-Schlüssel (OIDC)',st1s:'Projekte auf GitHub',st2s:'Jahre Vertrieb, CS & Ops',st4s:'dauerhafte AWS-Keys',st3s:'Sprachen: EN\u00a0C1 · DE\u00a0B2',
+ st1:'Praxisprojekte auf GitHub',st2:'Jahre in Vertrieb, Customer Success & Operations',st3:'Arbeitssprachen: Englisch\u00a0C1 · Deutsch\u00a0B2',st4:'dauerhafte AWS-Schlüssel (OIDC)',st1s:'Projekte auf GitHub',st2s:'Jahre Vertrieb, CS & Ops',st4s:'dauerhafte AWS-Keys',st3s:'Sprachen: EN\u00a0C1\u00a0·\u00a0DE\u00a0B2',
  c_contact:'Kontakt aufnehmen',c_contact_s:'Kontakt',
  lg_t:'Cloud & DevOps',lg_c:'Kunden & technische Führung',
  avail:'Verfügbar für neue Rollen',hint:'Scrollen',
