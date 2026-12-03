@@ -563,6 +563,7 @@ html{scroll-padding-top:84px}
  .ctas .btn{padding:0 16px}
  .ctas .ib{padding:0;width:46px}
 }
+#cvdoc .cip .cco{font-weight:600;color:#3f3a36}
 
 </style>
 </head>
@@ -755,7 +756,7 @@ en:{
  foot1:'© 2026 Shajjad Alif',foot2:'Cloud · DevOps · Solutions · Customer Success · Germany',
  cv_title:'Curriculum Vitae',cv_print:'Print / Save as PDF',cv_note:'Tip: in the print dialog, choose "Save as PDF". If no dialog opens, press Ctrl+P (Cmd+P on Mac).',
  cv_role:'Cloud & DevOps Engineer · Solutions · Technical Account & Customer Success',
- cv_prof:'Profile',cv_profile:'Cloud & DevOps engineer with a B.Sc. in Electrical & Electronic Engineering and 4+ years in sales, customer success and operations. Hands-on with AWS, Docker, Kubernetes, GitHub Actions, Linux and AI-assisted workflows (Claude Code, AI agents). Open to cloud, DevOps/platform, solutions engineering, technical account management and customer success roles.',
+ cv_prof:'Profile',cv_profile:'Cloud & DevOps engineer (B.Sc. Electrical & Electronic Engineering) with 4+ years in sales, customer success and operations. Hands-on with AWS, Docker, Kubernetes, GitHub Actions, Linux and AI-assisted workflows. Open to cloud, DevOps, solutions engineering, TAM and customer success roles.',
  cv_exp:'Experience',cv_proj:'Selected projects',cv_edu:'Education',cv_cert:'Certifications',cv_sk:'Skills',cv_lang:'Languages',
  ldesc_en:'English',ldesc_de:'German'
 },
@@ -800,7 +801,7 @@ de:{
  foot1:'© 2026 Shajjad Alif',foot2:'Cloud · DevOps · Solutions · Customer Success · Deutschland',
  cv_title:'Lebenslauf',cv_print:'Drucken / Als PDF speichern',cv_note:'Tipp: Wählen Sie im Druckdialog „Als PDF speichern“. Falls sich kein Dialog öffnet, drücken Sie Strg+P (Cmd+P auf dem Mac).',
  cv_role:'Cloud- & DevOps-Engineer · Solutions · Technical Account & Customer Success',
- cv_prof:'Profil',cv_profile:'Cloud- & DevOps-Engineer (B.Sc. Electrical & Electronic Engineering) mit über 4 Jahren in Vertrieb, Customer Success und Operations. Praxis mit AWS, Docker, Kubernetes, GitHub Actions, Linux und KI-Workflows (Claude Code, KI-Agenten). Offen für Cloud, DevOps/Plattform, Solutions Engineering, TAM und Customer Success.',
+ cv_prof:'Profil',cv_profile:'Cloud- & DevOps-Engineer (B.Sc. Electrical & Electronic Engineering) mit über 4 Jahren in Vertrieb, Customer Success und Operations. Praxis mit AWS, Docker, Kubernetes, GitHub Actions, Linux und KI-Workflows. Offen für Cloud, DevOps, Solutions Engineering, TAM und Customer Success.',
  cv_exp:'Berufserfahrung',cv_proj:'Ausgewählte Projekte',cv_edu:'Ausbildung',cv_cert:'Zertifikate',cv_sk:'Kenntnisse',cv_lang:'Sprachen'
 }};
 const ROLES_OPEN=['Cloud Engineer','DevOps / Platform Engineer','Solutions / Sales Engineer','Technical Account Manager','Customer Success Manager'];
@@ -855,7 +856,7 @@ const PROJ=[
    val:'No long-lived keys to leak, and every environment is built the same way: fewer security incidents and faster, repeatable setups.',
    flow:['git push','cfn-lint','OIDC token','AWS STS (~1h creds)','Change set','VPC + EC2 + Nginx'],
    pts:["Trust policy allows only this repo's <code>main</code> branch, matched on GitHub's immutable owner and repo IDs",'One parameterised template deployed as isolated dev and test stacks','Least-privilege deploy role; IMDSv2 enforced; security group opens port 80 only, no SSH','Verified in-place updates (tag change → UPDATE_COMPLETE, same instance) and a typed-confirmation destroy workflow','<em>Next:</em> cfn-signal so the stack waits for the app, manual approval before prod, ALB + ACM for HTTPS']},
-  de:{title:'Schlüssellose Infrastructure as Code mit CloudFormation + OIDC',metric:'0 Keys',ml:'gespeichert',sum:'Jeder Push lintet, validiert und deployt einen CloudFormation-Stack (VPC, Subnetz, Ubuntu 24.04 mit Nginx auf EC2). GitHub meldet sich mit kurzlebigen OIDC-Credentials bei AWS an. Es gibt also keine Access Keys, die leaken könnten.',
+  de:{title:'Schlüsselloses IaC mit CloudFormation + OIDC',metric:'0 Keys',ml:'gespeichert',sum:'Jeder Push lintet, validiert und deployt einen CloudFormation-Stack (VPC, Subnetz, Ubuntu 24.04 mit Nginx auf EC2). GitHub meldet sich mit kurzlebigen OIDC-Credentials bei AWS an. Es gibt also keine Access Keys, die leaken könnten.',
    val:'Keine dauerhaften Schlüssel, die leaken können, und jede Umgebung wird gleich aufgebaut: weniger Sicherheitsvorfälle, schnellere und wiederholbare Setups.',
    flow:['git push','cfn-lint','OIDC-Token','AWS STS (~1 h Credentials)','Change Set','VPC + EC2 + Nginx'],
    pts:['Die Trust Policy erlaubt nur den <code>main</code>-Branch dieses Repos, abgeglichen über die unveränderlichen Owner- und Repo-IDs von GitHub','Ein parametrisiertes Template, ausgerollt als isolierte Dev- und Test-Stacks','Deploy-Rolle mit minimalen Rechten; IMDSv2 erzwungen; die Security Group öffnet nur Port 80, kein SSH','In-Place-Updates verifiziert (Tag-Änderung → UPDATE_COMPLETE, gleiche Instanz) und ein Destroy-Workflow mit Bestätigung per Eingabe','<em>Als Nächstes:</em> cfn-signal, damit der Stack auf die App wartet, manuelle Freigabe vor Prod, ALB + ACM für HTTPS']}},
@@ -879,11 +880,11 @@ const PROJ=[
    pts:['Jedes Skript ist idempotent: gefahrlos wiederholbar, ändert beim zweiten Lauf nichts','SSH auf Port 2222, kein Root-Login, keine Passwörter, Allow-List. Der neue Port wurde zuerst in der Security Group geöffnet, um ein Aussperren zu vermeiden','Kombinierte Last auf Disk, CPU und Speicher ohne OOM-Kills; das tmpfs-Limit schlägt sauber fehl, statt den RAM zu erschöpfen','Rückbau in umgekehrter Reihenfolge mit Verifikation, dazu eine Troubleshooting-Tabelle mit echten Fehlern und ihren Ursachen','<em>Als Nächstes:</em> systemd-cgroup-Limits, CloudWatch-Agent-Alarme, Ansible + Terraform für den gesamten Aufbau']}}];
 const CATC={'Customer Success':'#8a2f7c','CI/CD':'#3046c8','Security':'#c2410c','IaC':'#0f7f6c','Serverless':'#d97706','Linux':'#64748b','Containers':'#2563eb','Data':'#a16207','Ops':'#475569'};
 const JOBS=[
- {co:'GO by Steffen Henssler',en:{d:'Jan 2027 – Present',du:'',pl:'Germany',t:'Regional Operations Manager',b:[
+ {co:'GO by Steffen Henssler',en:{d:'Jan 2027 – Present',du:'',pl:'Germany',t:'Regional Operations Manager | Technical Operations, Process Improvement',b:[
    ['Multi-Site Ownership & SLAs','Own operations across multiple locations and their service-level targets for speed, quality and guest satisfaction.'],
    ['Stakeholder Alignment & Process Standardization','Align site leads, head office and suppliers, and roll out standard processes across all locations.'],
    ['Data-Driven Issue Resolution','Use operational data to find root causes and fix recurring issues across teams.']]},
-  de:{d:'Jan. 2027 – heute',du:'',pl:'Deutschland',t:'Regional Operations Manager',b:[
+  de:{d:'Jan. 2027 – heute',du:'',pl:'Deutschland',t:'Regional Operations Manager | Technical Operations, Process Improvement',b:[
    ['Standortübergreifende Verantwortung & SLAs','Verantwortung für den Betrieb mehrerer Standorte und deren Service-Level-Ziele zu Tempo, Qualität und Gästezufriedenheit.'],
    ['Stakeholder-Abstimmung & Prozessstandardisierung','Standortleitungen, Zentrale und Lieferanten abstimmen und einheitliche Prozesse für alle Standorte einführen.'],
    ['Datengestützte Problemlösung','Mit Betriebsdaten Ursachen finden und wiederkehrende Probleme teamübergreifend beheben.']]}},
@@ -896,13 +897,13 @@ const JOBS=[
   de:{d:'März 2023 – Feb. 2026',du:'3 J.',pl:'Berlin, Deutschland · Vollzeit, hybrid',t:'Customer Success Executive',b:[
    ['SLA- & Multichannel-Verantwortung','Kundensupport und Beratung in hohem Volumen per Telefon, E-Mail und Live-Chat; Service-Level-Ziele für Reaktionszeit und Zufriedenheit durchgehend erreicht oder übertroffen.'],
    ['Eskalation & Ursachenanalyse','Komplexe Anliegen gelöst und Eskalationen für höhere Support-Ebenen strukturiert; wiederkehrende Feedback- und Beschwerdemuster in konkrete Produkt- und Prozessverbesserungen übersetzt.'],
-   ['Bereichsübergreifende Abstimmung','Täglich mit Vertrieb, Marketing, Operations und Produktteams zusammengearbeitet, um Feedbackschleifen zu schließen, wiederkehrende Reibungspunkte abzubauen und das Kundenerlebnis durchgängig zu verbessern.']]}},
+   ['Bereichsübergreifende Abstimmung','Täglich mit Vertrieb, Marketing, Operations und Produkt abgestimmt, um Feedbackschleifen zu schließen, Reibung abzubauen und das Kundenerlebnis zu verbessern.']]}},
  {co:'The Natural Guys Company',en:{d:'Mar 2023 – Mar 2024',du:'1 yr 1 mo',pl:'Berlin, Germany · Part-time, hybrid',t:'Front-End & UX Engineer',b:[
    ['Front-End & System Integration','Built responsive, accessible web interfaces with HTML, CSS, and JavaScript, integrated reusable UI components, and partnered with back-end developers to connect front-end and back-end workflows.'],
    ['Performance, Debugging & Reliability','Troubleshot front-end defects and optimized page speed and responsiveness—building practical habits for diagnosing production issues and protecting user experience.'],
    ['User Research & Workflow Improvement','Ran user research and usability testing to turn real user friction into clearer wireframes, prototypes, and product improvements.']]},
   de:{d:'März 2023 – März 2024',du:'1 J. 1 Mon.',pl:'Berlin, Deutschland · Teilzeit, hybrid',t:'Front-End & UX Engineer',b:[
-   ['Front-End & Systemintegration','Responsive, barrierearme Weboberflächen mit HTML, CSS und JavaScript gebaut, wiederverwendbare UI-Komponenten integriert und mit dem Back-end-Team Front- und Back-end-Workflows verbunden.'],
+   ['Front-End & Systemintegration','Responsive, barrierearme Oberflächen mit HTML, CSS und JavaScript gebaut, UI-Komponenten integriert und mit dem Back-end-Team Front- und Back-end verbunden.'],
    ['Performance, Debugging & Zuverlässigkeit','Front-end-Fehler behoben und Ladezeit optimiert – mit praktischen Routinen, um Produktionsprobleme zu diagnostizieren und das Nutzererlebnis zu schützen.'],
    ['Nutzerforschung & Workflow-Verbesserung','User Research und Usability-Tests durchgeführt, um echte Reibungspunkte von Nutzern in klarere Wireframes, Prototypen und Produktverbesserungen zu übersetzen.']]}},
  {co:'TK Maxx',en:{d:'Sep 2021 – Mar 2023',du:'1 yr 7 mos',pl:'Berlin, Germany · Part-time, on-site',t:'Sales Manager',b:[
@@ -912,7 +913,15 @@ const JOBS=[
   de:{d:'Sept. 2021 – März 2023',du:'1 J. 7 Mon.',pl:'Berlin, Deutschland · Teilzeit, vor Ort',t:'Sales Manager',b:[
    ['Umsatz- & Kundenwachstum','Wachstum und Margen gesteigert: hochwertige Angebote positioniert, Win-win-Konditionen mit Kunden gestaltet und Einmalkäufer zu Stammkunden gemacht.'],
    ['Churn-Prävention & Eskalationsverantwortung','Verantwortung für komplexe Eskalationen, Servicekonflikte und Abwanderungsrisiken; Ursachen schnell geklärt, um Kundentreue und Markenwert zu schützen.'],
-   ['Partner- & Stakeholder-Ausbau','Langfristige Beziehungen zu neuen Kundensegmenten sowie Liefer- und Vertriebspartnern aufgebaut und kommerzielle Erwartungen mit der Umsetzung vor Ort in Einklang gebracht.']]}}];
+   ['Partner- & Stakeholder-Ausbau','Langfristige Beziehungen zu neuen Kundensegmenten sowie Liefer- und Vertriebspartnern aufgebaut und kommerzielle Erwartungen mit der Umsetzung vor Ort in Einklang gebracht.']]}},
+ {co:'Daimler Truck AG',en:{d:'Oct 2017 – Mar 2018',du:'6 mos',pl:'Bremen, Germany · On-site',t:'Working Student – Logistics & Project Support | Mercedes Benz',b:[
+   ['KPI & Performance Tracking','Evaluated inbound and outbound logistics data to build operational KPIs and assess supplier performance, mirroring account health and service tracking in technical account management.'],
+   ['Enterprise System Execution','Maintained daily inventory accuracy and workflow records in SAP across multi-team operations.'],
+   ['Cross-Functional Coordination','Partnered with team leads, project managers, and suppliers on logistics planning and execution within a complex enterprise environment.']]},
+  de:{d:'Okt. 2017 – März 2018',du:'6 Mon.',pl:'Bremen, Deutschland · Vor Ort',t:'Werkstudent – Logistik & Projektunterstützung | Mercedes Benz',b:[
+   ['KPI- & Performance-Tracking','Ein- und ausgehende Logistikdaten ausgewertet, operative KPIs aufgebaut und Lieferantenleistung bewertet – vergleichbar mit Account-Health-Tracking im TAM.'],
+   ['Arbeit in Enterprise-Systemen','Tägliche Bestandsgenauigkeit und Workflow-Daten in SAP über mehrere Teams hinweg gepflegt.'],
+   ['Bereichsübergreifende Koordination','Mit Teamleitungen, Projektmanagern und Lieferanten an Logistikplanung und -umsetzung in einem komplexen Konzernumfeld gearbeitet.']]}}];
 const EDU=[
  {st:'prog',en:{d:'Sep 2026 – Jun 2027',t:'CS50: Introduction to Computer Science',x:'Harvard University (online) · C, Python, SQL, HTML/CSS/JavaScript, Flask'},de:{d:'Sept. 2026 – Juni 2027',t:'CS50: Introduction to Computer Science',x:'Harvard University (online) · C, Python, SQL, HTML/CSS/JavaScript, Flask'}},
  {st:'done',en:{d:'Oct 2014 – Jul 2017',t:'B.Sc. Electrical and Electronic Engineering',x:'University of Duisburg-Essen · circuit design, schematics, equipment maintenance'},de:{d:'Okt. 2014 – Juli 2017',t:'B.Sc. Electrical and Electronic Engineering',x:'Universität Duisburg-Essen · Schaltungsentwurf, Schaltpläne, Gerätewartung'}},
@@ -929,6 +938,21 @@ const SK=[
  {en:'CI/CD & DevSecOps',de:'CI/CD & DevSecOps',it:{en:['Git & GitHub','GitHub Actions','YAML','Trivy','cfn-lint','ShellCheck','Secrets management','Least privilege'],de:['Git & GitHub','GitHub Actions','YAML','Trivy','cfn-lint','ShellCheck','Secrets-Management','Least Privilege']},nx:['Terraform','Ansible']},
  {en:'Development',de:'Entwicklung',it:{en:['Python','JavaScript','HTML & CSS','React','Node.js','Express','Flask','MongoDB','SQL'],de:['Python','JavaScript','HTML & CSS','React','Node.js','Express','Flask','MongoDB','SQL']},nx:[]},
  {ai:1,en:'AI-assisted engineering',de:'KI-gestütztes Arbeiten',ds:{en:'Used on both sides of the job: faster troubleshooting and automation in cloud work, quicker answers and clearer documentation for customers.',de:'Auf beiden Seiten des Jobs im Einsatz: schnellere Fehleranalyse und Automatisierung in der Cloud, schnellere Antworten und klarere Dokumentation für Kunden.'},it:{en:['AI Agents','Claude Code','AI-assisted troubleshooting','Workflow automation','Rapid prototyping','Technical documentation'],de:['KI-Agenten','Claude Code','KI-gestützte Fehleranalyse','Workflow-Automatisierung','Rapid Prototyping','Technische Dokumentation']},nx:[]}];
+/* compact skills list used only in the CV / PDF (the website shows the full Skills section) */
+const CVSK={en:[
+ ['Customer & sales','Customer success, CRM, sales processes, product demos, negotiation, escalation handling, SLAs'],
+ ['AWS','EC2, VPC, IAM, STS/OIDC, Lambda, API Gateway, DynamoDB, S3, EventBridge, CloudFormation, CloudWatch'],
+ ['Linux & networking','Ubuntu, Bash, SSH hardening, systemd, cron, logrotate, TCP/IP & DNS, Nginx'],
+ ['Containers & CI/CD','Docker, Kubernetes (kubectl, kind, minikube), GitHub Actions, Trivy, cfn-lint, ShellCheck'],
+ ['Development','Python, JavaScript, HTML & CSS, React, Node.js, Express, Flask, MongoDB, SQL'],
+ ['AI-assisted engineering','AI Agents, Claude Code, AI-assisted troubleshooting, workflow automation, documentation']],
+de:[
+ ['Kunden & Vertrieb','Customer Success, CRM, Vertriebsprozesse, Produktvorführungen, Verhandlung, Eskalationen, SLAs'],
+ ['AWS','EC2, VPC, IAM, STS/OIDC, Lambda, API Gateway, DynamoDB, S3, EventBridge, CloudFormation, CloudWatch'],
+ ['Linux & Netzwerke','Ubuntu, Bash, SSH-Härtung, systemd, cron, logrotate, TCP/IP & DNS, Nginx'],
+ ['Container & CI/CD','Docker, Kubernetes (kubectl, kind, minikube), GitHub Actions, Trivy, cfn-lint, ShellCheck'],
+ ['Entwicklung','Python, JavaScript, HTML & CSS, React, Node.js, Express, Flask, MongoDB, SQL'],
+ ['KI-gestütztes Arbeiten','KI-Agenten, Claude Code, KI-Fehleranalyse, Workflow-Automatisierung, Dokumentation']]};
 const LANGS=[{en:'English',de:'Englisch',lv:'C1',n:5,en2:'Advanced',de2:'Fließend'},{en:'German',de:'Deutsch',lv:'B2',n:4,en2:'Upper-intermediate',de2:'Fortgeschritten'}];
 const CONTACT={email:'alif.cloud.devops@gmail.com',phone:'+49 157 33094653',tel:'+4915733094653',li:'https://linkedin.com/in/shajjad-alif',lit:'linkedin.com/in/shajjad-alif',gh:'https://github.com/alif-net',ght:'github.com/alif-net'};
 const CVF={en:'cv.pdf',de:'cv-de.pdf'};
@@ -976,7 +1000,7 @@ function renderProjects(){
 <div class="pfoot"><span class="stack">${p.stack.map(esc).join(' · ')}</span><a class="btn dk" href="${GH+p.repo}" ${EXT}>${esc(t('gh'))} ${ARW}</a></div></div></article>`}).join('');
  applyF()}
 function applyF(){let k=0;$$('#pgrid .proj').forEach(c=>{const on=fcur==='All'||c.dataset.tags.split('|').includes(fcur);c.hidden=!on;if(on)k++});$('#fcount').textContent=fill(t('showing'),{n:k,t:PROJ.length})+(fcur==='All'?'':` · ${fcur}`)}
-function renderJobs(){$('#xl').innerHTML=JOBS.map(j=>{const x=j[lang];return `<div class="xr open"><button type="button" class="xh" aria-expanded="true"><span class="d">${esc(x.d)}<small>${x.du?esc(x.du)+' · ':''}${esc(x.pl)}</small></span><h3>${esc(x.t)}<span>${esc(j.co)}</span></h3><span class="pl" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="xb"><div><ul>${x.b.map(b=>`<li>${bl(b)}</li>`).join('')}</ul></div></div></div>`}).join('')}
+function renderJobs(){$('#xl').innerHTML=JOBS.map(j=>{const x=j[lang];return `<div class="xr open"><button type="button" class="xh" aria-expanded="true"><span class="d">${esc(x.d)}<small>${x.du?esc(x.du)+' · ':''}${esc(x.pl)}</small></span><h3>${esc(x.t.split(' | ')[0])}<span>${esc(j.co)}${x.t.includes(' | ')?' · '+esc(x.t.split(' | ').slice(1).join(' | ')):''}</span></h3><span class="pl" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="xb"><div><ul>${x.b.map(b=>`<li>${bl(b)}</li>`).join('')}</ul></div></div></div>`}).join('')}
 function renderSkills(){
  $('#skg').innerHTML=SK.map(s=>`<div class="sk rv in${s.ai?' ai':''}"><h3>${esc(s[lang])}</h3>${s.ds?`<p class="skd">${esc(s.ds[lang])}</p>`:''}<div class="chips">${s.it[lang].map(x=>`<span>${esc(x)}</span>`).join('')}${s.nx.map(x=>`<span class="l" title="${esc(t('learn'))}">${esc(x)}</span>`).join('')}</div></div>`).join('');
  const M1=lang==='de'?['Customer Success','AWS','Produktvorführungen','Docker','Technical Account Management','Kubernetes','KI-Agenten','CRM','GitHub Actions','Solutions Engineering','Linux']:['Customer success','AWS','Product demos','Docker','Technical account management','Kubernetes','AI Agents','CRM','GitHub Actions','Solutions engineering','Linux'];
@@ -999,11 +1023,11 @@ function renderCV(){
  const L=(h,b)=>`<section><h2>${esc(h)}</h2>${b}</section>`;
  $('#cvdoc').innerHTML=`<header><h1>Shajjad Alif</h1><p class="cvr">${esc(t('cv_role'))}</p><p class="cvc">${esc(t('tag_b'))} · <a href="mailto:${esc(CONTACT.email)}">${esc(CONTACT.email)}</a> · <a href="tel:${esc(CONTACT.tel)}">${esc(CONTACT.phone)}</a> · <a href="${esc(CONTACT.li)}" ${EXT}>${esc(CONTACT.lit)}</a> · <a href="${esc(CONTACT.gh)}" ${EXT}>${esc(CONTACT.ght)}</a></p></header>`+
  L(t('cv_prof'),`<p>${esc(t('cv_profile'))}</p>`)+
- L(t('cv_exp'),JOBS.map(j=>{const x=j[lang];return `<div class="ci"><div class="cih"><b>${esc(x.t)} · ${esc(j.co)}</b><span>${esc(x.d)}${dur(x)}</span></div><p class="cip">${esc(x.pl)}</p><ul>${x.b.map(b=>`<li>${bl(b)}</li>`).join('')}</ul></div>`}).join(''))+
+ L(t('cv_exp'),JOBS.map(j=>{const x=j[lang];return `<div class="ci"><div class="cih"><b>${esc(x.t)}</b><span>${esc(x.d)}${dur(x)}</span></div><p class="cip"><span class="cco">${esc(j.co)}</span> · ${esc(x.pl)}</p><ul>${x.b.map(b=>`<li>${bl(b)}</li>`).join('')}</ul></div>`}).join(''))+
  L(t('cv_proj'),PROJ.map(p=>{const x=p[lang];return `<div class="ci"><div class="cih"><b>${esc(x.title)}</b><span><a href="https://github.com/alif-net/${esc(p.repo)}" ${EXT}>github.com/alif-net/${esc(p.repo)}</a></span></div><p>${esc(p.cvs?p.cvs[lang]:x.sum)}</p></div>`}).join(''))+
  L(t('cv_edu'),EDU.map(e=>{const x=e[lang];return `<div class="ci"><div class="cih"><b>${esc(x.t)}${e.st==='prog'?` (${esc(t('inprog'))})`:''}</b><span>${esc(x.d)}</span></div><p class="cip">${esc(x.x)}</p></div>`}).join(''))+
  L(t('cv_cert'),`<ul>${CERTS.map(c=>{const x=c[lang];return `<li>${esc(x.name)} · ${esc(x.iss)} · ${esc(x.date)}${x.sm?' · '+esc(x.sm):''}</li>`}).join('')}</ul>`)+
- L(t('cv_sk'),SK.map(s=>`<p><b>${esc(s[lang])}:</b> ${s.it[lang].map(esc).join(', ')}</p>`).join('')+`<p><b>${esc(t('cv_lang'))}:</b> ${LANGS.map(l=>`${esc(l[lang])} ${esc(l.lv)} (${esc(lang==='de'?l.de2:l.en2)})`).join(' · ')}</p>`)}
+ L(t('cv_sk'),CVSK[lang].map(([l,v])=>`<p><b>${esc(l)}:</b> ${esc(v)}</p>`).join('')+`<p><b>${esc(t('cv_lang'))}:</b> ${LANGS.map(l=>`${esc(l[lang])} ${esc(l.lv)} (${esc(lang==='de'?l.de2:l.en2)})`).join(' · ')}</p>`)}
 let chips=[],chipW=[],hoverChip=false;
 const onFail=(img,fn)=>{img.addEventListener('error',fn,{once:true});if(img.complete&&img.getAttribute('src')&&img.naturalWidth===0)fn()};
 function renderAll(){renderStatic();renderRoles();renderProjects();renderJobs();renderSkills();renderCred();renderContact();renderChips();if(!$('#cvx').hidden)renderCV()}
