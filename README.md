@@ -27,5 +27,5 @@ A single self-contained `index.html` (no build step, no dependencies), plus the 
 The contact form posts to `https://api.web3forms.com/submit`. To receive messages:
 
 1. Get a free access key at [web3forms.com](https://web3forms.com) (sent to your email).
-2. In `index.html`, replace `YOUR_WEB3FORMS_ACCESS_KEY` with that key. The key is public by design, so it is safe in this repository.
+2. In `index.html`, the access key is already set in the hidden `access_key` field; replace it there if you create a new key. The key is public by design, so it is safe in this repository.
 3. Commit and push; Cloudflare redeploys within a minute.
