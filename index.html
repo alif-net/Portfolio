@@ -557,6 +557,12 @@ html{scroll-padding-top:84px}
 .logo .lw{white-space:nowrap}
 /* German top bar is longer: show only "Offen für neue Jobs" under the name below 1441px */
 @media (max-width:1440px){html[lang=de] .logo .lw .tg2{display:none}}
+/* 901-1100px wide: keep all four hero buttons on one row */
+@media (min-width:901px) and (max-width:1100px){
+ .ctas{gap:8px;flex-wrap:nowrap}
+ .ctas .btn{padding:0 16px}
+ .ctas .ib{padding:0;width:46px}
+}
 
 </style>
 </head>
